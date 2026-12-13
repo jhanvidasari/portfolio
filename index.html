@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Technical portfolio — projects, skills, certifications and blog.">
+  <title>Your Name — Portfolio</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav container">
+      <a href="#top" class="logo">jhanvidasari<span>.dev</span></a>
+      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#certifications">Certifications</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#blog">Blog</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero container">
+      <p class="eyebrow">Hi, I'm</p>
+      <h1>Jhanvi Dasari</h1>
+      <h2 class="tagline">Software Engineer · Data · AI/ML· Cloud</h2>
+      <p class="lead">
+I build data-driven applications and explore how Artificial Intelligence and Machine Learning can solve meaningful real-world problems. I'm passionate about writing clean code, experimenting with new technologies, and turning complex ideas into practical solutions.
+      </p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn btn-outline">Get in Touch</a>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="section container">
+      <h2 class="section-title">About</h2>
+      <div class="about-grid">
+        <img src="assets/images/profile.jpeg" alt="Profile photo" class="avatar">
+        <div>
+          <p>I'm a Software Engineer with a background in Data Engineering and Artificial Intelligence. My experience includes working with Python, SQL, PySpark, Databricks, and cloud technologies to build data-driven solutions and intelligent applications. I enjoy working across the software and data ecosystem, from transforming raw data into meaningful insights to exploring machine learning models and AI-powered systems.
+          </p>
+          <p>I hold a Master's degree in Big Data Analytics and am continuously expanding my knowledge in Machine Learning, Deep Learning, and Natural Language Processing. I'm particularly interested in Applied Machine Learning and Recommendation Systems, and I enjoy exploring ideas through hands-on projects, technical experimentation, and writing about what I learn. My goal is to grow at the intersection of research and engineering, building intelligent systems that make a meaningful impact.
+          </p>
+          <a href="assets/resume.pdf" class="btn btn-outline" download>Download Resume</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="section container">
+      <h2 class="section-title">Skills</h2>
+      <div class="skills-grid">
+        <div class="card">
+          <h3>Languages</h3>
+          <ul class="tags"><li>Python</li><li>JavaScript</li><li>Java</li><li>SQL</li></ul>
+        </div>
+        <div class="card">
+          <h3>Frameworks</h3>
+          <ul class="tags"><li>React</li><li>Node.js</li><li>Flask</li><li>Spring Boot</li></ul>
+        </div>
+        <div class="card">
+          <h3>Cloud &amp; DevOps</h3>
+          <ul class="tags"><li>AWS</li><li>Docker</li><li>Kubernetes</li><li>GitHub Actions</li></ul>
+        </div>
+        <div class="card">
+          <h3>Tools</h3>
+          <ul class="tags"><li>Git</li><li>Linux</li><li>PostgreSQL</li><li>VS Code</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- CERTIFICATIONS -->
+    <section id="certifications" class="section container">
+      <h2 class="section-title">Certifications</h2>
+      <div class="cert-list">
+        <article class="card cert">
+          <div>
+            <h3>Certification Name</h3>
+            <p class="muted">Issuing Organization · 2026</p>
+          </div>
+          <a href="#" target="_blank" rel="noopener" class="link">Verify →</a>
+        </article>
+        <article class="card cert">
+          <div>
+            <h3>Another Certification</h3>
+            <p class="muted">Issuing Organization · 2025</p>
+          </div>
+          <a href="#" target="_blank" rel="noopener" class="link">Verify →</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="section container">
+      <h2 class="section-title">Projects</h2>
+      <div class="projects-grid">
+        <article class="card project">
+          <h3>Project One</h3>
+          <p>A short description of what this project does and the problem it solves.</p>
+          <ul class="tags small"><li>Python</li><li>FastAPI</li><li>Docker</li></ul>
+          <div class="project-links">
+            <a href="https://github.com/your-username/project-one" target="_blank" rel="noopener" class="link">GitHub Repo →</a>
+            <a href="#" target="_blank" rel="noopener" class="link">Live Demo →</a>
+          </div>
+        </article>
+        <article class="card project">
+          <h3>Project Two</h3>
+          <p>A short description of what this project does and the problem it solves.</p>
+          <ul class="tags small"><li>React</li><li>Node.js</li><li>MongoDB</li></ul>
+          <div class="project-links">
+            <a href="https://github.com/your-username/project-two" target="_blank" rel="noopener" class="link">GitHub Repo →</a>
+          </div>
+        </article>
+        <article class="card project">
+          <h3>Project Three</h3>
+          <p>A short description of what this project does and the problem it solves.</p>
+          <ul class="tags small"><li>AWS</li><li>Terraform</li></ul>
+          <div class="project-links">
+            <a href="https://github.com/your-username/project-three" target="_blank" rel="noopener" class="link">GitHub Repo →</a>
+          </div>
+        </article>
+      </div>
+
+      <!-- Optional: auto-loaded latest public repos (set GITHUB_USERNAME in assets/js/main.js) -->
+      <div id="github-repos-wrapper" hidden>
+        <h3 class="subsection-title">Latest on GitHub</h3>
+        <div id="github-repos" class="projects-grid"></div>
+      </div>
+    </section>
+
+    <!-- BLOG -->
+    <section id="blog" class="section container">
+      <h2 class="section-title">Blog</h2>
+      <div class="blog-list">
+        <article class="card post">
+          <p class="muted">Sep 6, 2026 · 2 min read</p>
+          <h3><a href="blog/posts/ai-observability-azure.html">Beyond Traditional Monitoring: AI Observability on Azure</a></h3>
+          <p>Why healthy infrastructure metrics don't mean a healthy AI app, and which Azure services help monitor quality, tokens, retrieval and cost.</p>
+        </article>
+        <article class="card post">
+          <p class="muted">May 9, 2026 · 6 min read</p>
+          <h3><a href="blog/posts/product-recommendation-system.html">Building a Product Recommendation System for a Sports Website</a></h3>
+          <p>How the team combined Snowflake SQL, NLP-based product pairing and per-customer ML scoring to suggest the right cross-sells to each customer.</p>
+        </article>
+        <article class="card post">
+          <p class="muted">Dec 10, 2026 · 4 min read</p>
+          <h3><a href="blog/posts/hello-world.html">Hello World: Why I Started This Blog</a></h3>
+          <p>A short excerpt from the post to entice readers to click through.</p>
+        </article>
+      </div>
+      <a href="blog/index.html" class="btn btn-outline">All Posts</a>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section container">
+      <h2 class="section-title">Contact</h2>
+      <p>I'm open to opportunities and collaborations. Reach out through any of these:</p>
+      <ul class="contact-links">
+        <li><a href="mailto:you@example.com">✉️ you@example.com</a></li>
+        <li><a href="https://github.com/your-username" target="_blank" rel="noopener">🐙 GitHub</a></li>
+        <li><a href="https://linkedin.com/in/your-username" target="_blank" rel="noopener">💼 LinkedIn</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© <span id="year"></span> Your Name. Built with HTML, CSS &amp; JS.</p>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

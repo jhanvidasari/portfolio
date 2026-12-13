@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog — Your Name</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav container">
+      <a href="../index.html" class="logo">YourName<span>.dev</span></a>
+      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+      <ul class="nav-links">
+        <li><a href="../index.html#about">About</a></li>
+        <li><a href="../index.html#projects">Projects</a></li>
+        <li><a href="index.html">Blog</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="section container">
+    <h1 class="section-title">All Posts</h1>
+    <div class="blog-list">
+      <!-- Newest first. Copy this <article> block for each new post. -->
+      <article class="card post">
+        <p class="muted">Sep 6, 2026 · 2 min read</p>
+        <h3><a href="posts/ai-observability-azure.html">Beyond Traditional Monitoring: AI Observability on Azure</a></h3>
+        <p>Why healthy infrastructure metrics don't mean a healthy AI app, and which Azure services help monitor quality, tokens, retrieval and cost.</p>
+      </article>
+      <article class="card post">
+        <p class="muted">May 9, 2026 · 6 min read</p>
+        <h3><a href="posts/product-recommendation-system.html">Building a Product Recommendation System for a Sports Website</a></h3>
+        <p>How the team combined Snowflake SQL, NLP-based product pairing and per-customer ML scoring to suggest the right cross-sells to each customer.</p>
+      </article>
+      <article class="card post">
+        <p class="muted">Dec 10, 2026 · 4 min read</p>
+        <h3><a href="posts/hello-world.html">Hello World: Why I Started This Blog</a></h3>
+        <p>A short excerpt from the post to entice readers to click through.</p>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>© <span id="year"></span> Your Name.</p>
+  </footer>
+
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

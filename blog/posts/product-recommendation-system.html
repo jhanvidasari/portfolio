@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="How the team built a cross-sell recommendation system for a sports website, from Snowflake SQL to NLP pair generation and per-customer ML scoring.">
+  <title>Building a Product Recommendation System for a Sports Website — Jhanvi Dasari</title>
+  <link rel="stylesheet" href="../../assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav container">
+      <a href="../../index.html" class="logo">jhanvidasari<span>.dev</span></a>
+      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+      <ul class="nav-links">
+        <li><a href="../../index.html#about">About</a></li>
+        <li><a href="../../index.html#projects">Projects</a></li>
+        <li><a href="../index.html">Blog</a></li>
+        <li><a href="../../index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="article container">
+    <a href="../index.html" class="link back-link">← All posts</a>
+    <h1>Building a Product Recommendation System for a Sports Website</h1>
+    <p class="muted">May 9, 2026 · 6 min read</p>
+
+    <p>Someone buys a cricket bat. Odds are they'll need gloves, pads or a grip soon after. Good sales reps spot this without thinking. Our team's job was to get the recommendation system to spot it too, and to do it per customer rather than with one generic list.</p>
+    <p>This post walks through how the team put it together, from the SQL layer up to the models.</p>
+
+    <h2>The problem</h2>
+    <p>There was already a basic recommendation setup, but it had two gaps. It wasn't good at finding products that naturally go together, and it gave almost every customer the same suggestions.</p>
+    <p>So the work split into two questions:</p>
+    <ul>
+      <li><strong>Pair generation:</strong> which products belong together?</li>
+      <li><strong>Customer scoring:</strong> for a given customer, which of those pairs are worth suggesting?</li>
+    </ul>
+    <p>The first is mostly an NLP problem. The second is a classic supervised ML problem.</p>
+
+    <h2>Step 1: Building the data layer in Snowflake</h2>
+    <p>Everything sat in Snowflake across five main areas: customers, accounts, orders, leads and opportunities. The team wrote SQL to bring these into one customer-level view.</p>
+    <p>A few patterns did most of the heavy lifting:</p>
+    <ul>
+      <li><strong>CTEs</strong> to keep each stage readable: raw orders, cleaned orders, customer aggregates.</li>
+      <li><strong>Window functions</strong> like <code>ROW_NUMBER() OVER (PARTITION BY account_id ORDER BY updated_at DESC)</code> to drop duplicate account records and keep only the latest.</li>
+      <li><strong>Aggregations</strong> per customer: order count, total spend, last purchase date and spend by product category.</li>
+      <li><strong>Joins</strong> from leads and opportunities back to accounts, so open sales activity could be used as a signal.</li>
+    </ul>
+    <p>Validation was treated as part of the pipeline, not an afterthought. Before any table moved on, the team checked:</p>
+    <ul>
+      <li>Row counts against the source tables.</li>
+      <li>Nulls in key columns like <code>customer_id</code> and <code>product_id</code>.</li>
+      <li>Orphan records, using anti-joins (orders with no matching account, for example).</li>
+      <li>Revenue totals, reconciled against the source to make sure joins hadn't duplicated rows.</li>
+    </ul>
+    <p>That last check matters more than it sounds. A many-to-many join can quietly double order lines, and nothing errors out. The totals are where it shows up.</p>
+
+    <h2>Step 2: Preprocessing in Python</h2>
+    <p>The Snowflake output went into Python, where pandas and NumPy handled cleaning and feature work.</p>
+
+    <h3>Cleaning</h3>
+    <ul>
+      <li>Product names and descriptions were lowercased, trimmed and stripped of special characters with regex.</li>
+      <li>Inconsistent categories were mapped to one standard list ("Cricket Bats", "cricket-bat" and "Bats - Cricket" are all the same thing).</li>
+      <li>Dates were cast to proper datetime types, and missing values were filled or flagged depending on the column.</li>
+      <li>Skewed numeric fields like spend got a log transform, with <code>np.clip</code> to stop outliers dominating.</li>
+    </ul>
+
+    <h3>Feature engineering</h3>
+    <ul>
+      <li><strong>Recency, frequency and monetary value</strong> per customer.</li>
+      <li><strong>Category affinity:</strong> the share of a customer's spend in each product category.</li>
+      <li><strong>Co-purchase counts:</strong> how often two products appeared in the same order or account.</li>
+      <li><strong>Sales signals:</strong> whether the account had open leads or opportunities.</li>
+    </ul>
+    <p>All of this was wrapped in reusable functions, so the exact same steps ran in training and in scoring.</p>
+
+    <h2>Step 3: Finding product pairs with NLP</h2>
+    <p>Purchase history alone misses new or low-volume products. So the team also looked at what the products actually are, using their descriptions.</p>
+
+    <h3>TF-IDF</h3>
+    <p>Each product description was turned into a TF-IDF vector. TF-IDF gives a high weight to words that matter for one product and a low weight to words that show up everywhere, like "premium" or "quality". A simplified version looks like this:</p>
+<pre><code>from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.metrics.pairwise import cosine_similarity
+
+vectorizer = TfidfVectorizer(stop_words="english", ngram_range=(1, 2), min_df=2)
+tfidf = vectorizer.fit_transform(products["clean_description"])
+sim_matrix = cosine_similarity(tfidf)</code></pre>
+    <p>Using bigrams (<code>ngram_range=(1, 2)</code>) helped a lot, since phrases like "batting gloves" carry more meaning than "batting" and "gloves" on their own.</p>
+
+    <h3>Sentence similarity</h3>
+    <p>TF-IDF only matches words. Two products can be closely related while sharing almost no vocabulary, such as "wicket keeping inners" and "keeper gloves". Sentence similarity scoring compared the descriptions by meaning, which filled that gap.</p>
+
+    <h3>Scoring the pairs</h3>
+    <p>For every product, the team:</p>
+    <ol>
+      <li>Calculated cosine similarity against every other product.</li>
+      <li>Combined the keyword-based and meaning-based scores.</li>
+      <li>Removed self-matches and near-duplicates (the same bat in a different size is not a cross-sell).</li>
+      <li>Kept the top candidates above a threshold.</li>
+    </ol>
+    <p>The result was a candidate list of product pairs, each with a similarity score.</p>
+
+    <h2>Step 4: Scoring pairs per customer with ML</h2>
+    <p>A strong pair still isn't right for everyone. A customer who only buys football kit doesn't need cricket suggestions, however well those two cricket products match.</p>
+    <p>The ML engineers built models in scikit-learn to predict how likely a customer was to buy a recommended pair. Each training row combined customer features, pair features (similarity score, co-purchase count) and a label showing whether the customer went on to buy.</p>
+    <ul>
+      <li><strong>Logistic Regression</strong> was the baseline. Features were scaled first, and the coefficients were easy to explain to the business.</li>
+      <li><strong>Random Forest</strong> could pick up non-linear patterns and interactions between features, and gave feature importances to check against intuition.</li>
+    </ul>
+    <p>Both were compared on held-out data before anything was used.</p>
+    <p>A big part of the support work here was feature consistency. A model can look great in training and still fail in scoring if a column is missing, in a different order or a different type. The team added checks that the scoring data matched the training schema: same columns, same order, same dtypes and the same preprocessing steps.</p>
+    <p>The final check was a sense check. Recommended pairs for sample customers were compared against expected results and known good pairings. Anything odd was traced back through the features to the data, which was usually where the issue was.</p>
+
+    <h2>The full flow</h2>
+    <ol>
+      <li>Snowflake SQL extracts, joins, aggregates and validates the data.</li>
+      <li>Python cleans it and builds customer and product features.</li>
+      <li>TF-IDF and sentence similarity generate scored product pairs.</li>
+      <li>Logistic Regression and Random Forest rank those pairs for each customer.</li>
+      <li>Sales gets a short, customer-specific list of cross-sell suggestions.</li>
+    </ol>
+
+    <h2>Takeaways</h2>
+    <p>The models got most of the attention, but most of the value came from the unglamorous parts: clean joins, strict validation and features that stay identical from training to scoring.</p>
+    <p>Splitting the problem in two also paid off. NLP answers "what goes with what", and ML answers "who will actually want it". Neither one gives good recommendations alone. Together, they work well.</p>
+  </main>
+
+  <footer class="site-footer">
+    <p>© <span id="year"></span> Jhanvi Dasari.</p>
+  </footer>
+
+  <script src="../../assets/js/main.js"></script>
+</body>
+</html>

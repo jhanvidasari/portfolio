@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Why traditional monitoring is not enough for AI applications, and how Azure services support an AI observability framework.">
+  <title>Beyond Traditional Monitoring: AI Observability on Azure — Jhanvi Dasari</title>
+  <link rel="stylesheet" href="../../assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav container">
+      <a href="../../index.html" class="logo">jhanvidasari<span>.dev</span></a>
+      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+      <ul class="nav-links">
+        <li><a href="../../index.html#about">About</a></li>
+        <li><a href="../../index.html#projects">Projects</a></li>
+        <li><a href="../index.html">Blog</a></li>
+        <li><a href="../../index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="article container">
+    <a href="../index.html" class="link back-link">← All posts</a>
+    <h1>Beyond Traditional Monitoring: AI Observability on Azure</h1>
+    <p class="muted">Sep 6, 2026 · 2 min read</p>
+
+    <p>Traditional application monitoring focuses on CPU utilization, memory, response times, error rates and availability. While these metrics are still important, they are not enough when it comes to AI applications.</p>
+    <p>Consider an AI-powered chatbot running on Azure. All API calls are successful, response times are normal, and there are no infrastructure issues. Yet, the chatbot is providing incorrect answers to customers.</p>
+    <p>Traditional monitoring may report the application as healthy, even though it is failing to meet business expectations.</p>
+
+    <h2>What Should We Monitor in AI Applications?</h2>
+    <p>Along with infrastructure metrics, we need to monitor:</p>
+    <ul>
+      <li><strong>Model performance:</strong> Response latency, throughput and throttling.</li>
+      <li><strong>Response quality:</strong> Accuracy, relevance and hallucinations.</li>
+      <li><strong>Token consumption:</strong> Input and output tokens and associated costs.</li>
+      <li><strong>Retrieval performance:</strong> Relevance of documents retrieved in RAG applications.</li>
+      <li><strong>Agent behavior:</strong> Tool failures, unnecessary retries and execution loops.</li>
+    </ul>
+
+    <h2>How Azure Helps</h2>
+    <p>Azure provides several services to build an AI observability framework:</p>
+    <ul>
+      <li><strong>Azure Monitor:</strong> Centralized monitoring and alerting.</li>
+      <li><strong>Application Insights:</strong> Application telemetry and distributed tracing.</li>
+      <li><strong>Log Analytics:</strong> Log analysis using KQL.</li>
+      <li><strong>Microsoft Foundry:</strong> Model and response quality evaluation.</li>
+      <li><strong>Azure AI Search:</strong> Search and retrieval service monitoring.</li>
+      <li><strong>Azure Action Groups:</strong> Alert notifications and automated actions.</li>
+    </ul>
+
+    <h2>Moving Beyond Traditional Alerting</h2>
+    <p>Instead of alerting only on infrastructure failures, we should also consider alerts for declining response quality, unexpected token consumption, retrieval failures, increased model latency and rising operational costs.</p>
+    <p>Some of these alerts require custom instrumentation and evaluation pipelines.</p>
+
+    <h2>Conclusion</h2>
+    <p>AI observability is not a replacement for traditional monitoring. It is an extension of it.</p>
+    <p>A successful API response does not always mean a successful AI interaction.</p>
+    <p>Monitoring AI applications should focus not only on system availability but also on the quality, reliability and cost of the outcomes they deliver.</p>
+  </main>
+
+  <footer class="site-footer">
+    <p>© <span id="year"></span> Jhanvi Dasari.</p>
+  </footer>
+
+  <script src="../../assets/js/main.js"></script>
+</body>
+</html>
